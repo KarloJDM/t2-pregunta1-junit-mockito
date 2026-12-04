@@ -31,4 +31,16 @@ class ReservaServiceTest {
         assertEquals("Debe ingresar los datos requeridos", resultado);
         verifyNoInteractions(reservaRepository);
     }
+
+    @Test
+    void deberiaRetornarErrorCuandoNumeroHabitacionEsInvalido() {
+        String resultado = reservaService.registrarHabitacion(
+                "401",
+                "Carlos",
+                LocalDate.now().plusDays(2)
+        );
+
+        assertEquals("Ingrese una habitación valida", resultado);
+        verifyNoInteractions(reservaRepository);
+    }
 }
