@@ -14,6 +14,12 @@ public class ReservaService {
         if (esNuloOBlanco(numeroHabitacion) || esNuloOBlanco(nombreCliente) || fechaReserva == null) {
             return "Debe ingresar los datos requeridos";
         }
+
+        String habitacionLimpia = numeroHabitacion.trim();
+        if (!habitacionLimpia.matches("[1-3][0-9]{2}")) {
+            return "Ingrese una habitación valida";
+        }
+
         return "";
     }
 
