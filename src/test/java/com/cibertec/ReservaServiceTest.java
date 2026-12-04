@@ -43,4 +43,16 @@ class ReservaServiceTest {
         assertEquals("Ingrese una habitación valida", resultado);
         verifyNoInteractions(reservaRepository);
     }
+
+    @Test
+    void deberiaRetornarErrorCuandoNombreClienteTieneMenosDeCuatroCaracteres() {
+        String resultado = reservaService.registrarHabitacion(
+                "101",
+                "Ana",
+                LocalDate.now().plusDays(2)
+        );
+
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+        verifyNoInteractions(reservaRepository);
+    }
 }
