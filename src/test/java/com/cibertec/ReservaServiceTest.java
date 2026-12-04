@@ -1,0 +1,34 @@
+package com.cibertec;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.verifyNoInteractions;
+
+@ExtendWith(MockitoExtension.class)
+class ReservaServiceTest {
+
+    @Mock
+    private ReservaRepository reservaRepository;
+
+    @InjectMocks
+    private ReservaService reservaService;
+
+    @Test
+    void deberiaRetornarErrorCuandoHayCamposEnBlanco() {
+        String resultado = reservaService.registrarHabitacion(
+                "   ",
+                "Carlos Perez",
+                LocalDate.now().plusDays(2)
+        );
+
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+        verifyNoInteractions(reservaRepository);
+    }
+}
