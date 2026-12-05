@@ -29,7 +29,8 @@ public class ReservaService {
             return "Debe ingresar una fecha valida";
         }
 
-        return "";
+        reservaRepository.guardar(habitacionLimpia, clienteLimpio, fechaReserva);
+        return "El registro ha sido exitoso";
     }
 
     private boolean esNuloOBlanco(String valor) {
