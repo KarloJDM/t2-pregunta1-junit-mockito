@@ -20,6 +20,11 @@ public class ReservaService {
             return "Ingrese una habitación valida";
         }
 
+        String clienteLimpio = nombreCliente.trim();
+        if (!clienteLimpio.matches("[A-Za-zÁÉÍÓÚáéíóúÑñ]{4,}")) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
         return "";
     }
 
